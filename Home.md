@@ -63,6 +63,10 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   usually a project (also called the "tenant") with whom the image is
   shared.
 
+- `wait_image_ready_timeout` (duration string) - Timeout of creating the image. The timeout string is a possibly signed sequence of
+  decimal numbers, each with optional fraction and a unit suffix, such as "40m", "1.5h" or "2h30m".
+  The default timeout is "30m" which means 30 minutes.
+
 <!-- End of code generated from the comments of the ImageConfig struct in builder/ecs/image_config.go; -->
 
 
