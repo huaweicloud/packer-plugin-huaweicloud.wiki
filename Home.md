@@ -57,6 +57,9 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
 
 - `image_description` (string) - The description of the packer image.
 
+- `image_type` (string, Available in v1.0.1+) - The type of the packer image. Available values include:
+  *system*, *data-disk*, *system-data* and *full-ecs*.
+
 - `image_tags` (map[string]string) - The tags of the packer image in key/value format.
 
 - `image_members` ([]string) - List of members to add to the image after creation. An image member is
