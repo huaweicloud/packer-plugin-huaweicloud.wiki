@@ -104,14 +104,14 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   ```
   
   This selects the most recent production Ubuntu 20.04 shared to you by
-  the given owner. NOTE: This will fail unless *exactly* one image is
+  the given owner.
+
+  NOTE: This will fail unless *exactly* one image is
   returned, or `most_recent` is set to true. In the example of multiple
   returned images, `most_recent` will cause this to succeed by selecting
   the newest image of the returned images.
   
     - `filters` (ImageFilterOptions) - filters used to select a `source_image`.
-      NOTE: This will fail unless *exactly* one image is returned, or
-      `most_recent` is set to true.
       The following filters are valid:
   
       - name (string) - The image name. Exact matching is used.
@@ -192,9 +192,12 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   ```
   
   The data_disks allow for the following argument:
-    -  `volume_size` (int, required) - The data disk size in GB.
-    -  `volume_type` (string) - The data disk type of the instance. Defaults to `SSD`.
-        Available values include: *SAS*, *SSD*, *GPSSD*, and *ESSD*.
+    - `volume_size` (int) - The data disk size in GB.
+    - `data_image_id` (string) - The ID of the data disk image.
+    - `snapshot_id` (string) - The ID of the snapshot.
+    - `volume_id` (string) - The ID of an existing volume.
+    - `volume_type` (string) - The data disk type of the instance. Defaults to `SSD`.
+      Available values include: *SAS*, *SSD*, *GPSSD*, and *ESSD*.
 
 - `vault_id` (string) - The ID of the vault to which the instance is to be added.
   This parameter is **mandatory** when creating a full-ECS image from the instance.
