@@ -57,7 +57,7 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
 
 - `image_description` (string) - The description of the packer image.
 
-- `image_type` (string, Available in v1.0.1+) - The type of the packer image. Available values include:
+- `image_type` (string, **Available in v1.0.1+**) - The type of the packer image. Available values include:
   *system*, *data-disk*, *system-data* and *full-ecs*.
 
 - `image_tags` (map[string]string) - The tags of the packer image in key/value format.
@@ -164,10 +164,10 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   called server properties in some documentation. The strings have a max
   size of 255 bytes each.
 
-- `spot_pricing` (bool, Available in v1.0.3+) - If set to true, the ECS will be billed in spot price mode.
+- `spot_pricing` (bool, **Available in v1.0.3+**) - If set to true, the ECS will be billed in spot price mode.
   This mode is more cost-effective than pay-per-use, and the spot price will be adjusted based on supply-and-demand changes.
 
-- `spot_maximum_price` (string, Available in v1.0.3+) - The highest price you are willing to pay for an ECS. This price is not lower than the current market price and
+- `spot_maximum_price` (string, **Available in v1.0.3+**) - The highest price you are willing to pay for an ECS. This price is not lower than the current market price and
   not higher than the pay-per-use price. When the market price is higher than your quoting or the inventory is insufficient,
   the spot ECS will be terminated.
 
@@ -183,7 +183,7 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
 - `volume_size` (int) - The system disk size in GB. If this parameter is not specified,
   it is set to the minimum value of the system disk in the source image.
 
-- `kms_key_id` (string, Available in v1.0.3+) - The ID of a KMS key used to encrypt the system disk.
+- `kms_key_id` (string, **Available in v1.0.3+**) - The ID of a KMS key used to encrypt the system disk.
   This parameter is only supported in some regions, such as ap-southeast-3.
 
 - `data_disks` ([]DataVolume) - Add one or more data disks to the instance before creating the image.
@@ -207,7 +207,7 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
     - `volume_id` (string) - The ID of an existing volume.
     - `volume_type` (string) - The data disk type of the instance. Defaults to `SSD`.
       Available values include: *SAS*, *SSD*, *GPSSD*, and *ESSD*.
-    - `kms_key_id` (string, Available in v1.0.3+) - The ID of a KMS key used to encrypt when creatig a new data disk.
+    - `kms_key_id` (string, **Available in v1.0.3+**) - The ID of a KMS key used to encrypt when creatig a new data disk.
 
 - `vault_id` (string) - The ID of the vault to which the instance is to be added.
   This parameter is **mandatory** when creating a full-ECS image from the instance.
@@ -396,11 +396,8 @@ for this builder.
 
 - `ssh_keypair_name` (string) - If specified, this is the key that will be used for SSH with the
   machine. The key must match a key pair name loaded up into the remote.
-  By default, this is blank, and Packer will generate a temporary keypair
-  unless [`ssh_password`](#ssh_password) is used.
-  [`ssh_private_key_file`](#ssh_private_key_file) or
-  [`ssh_agent_auth`](#ssh_agent_auth) must be specified when
-  [`ssh_keypair_name`](#ssh_keypair_name) is utilized.
+  By default, this is blank, and Packer will generate a temporary keypair unless `ssh_password` is used.
+  `ssh_private_key_file` or `ssh_agent_auth` must be specified when `ssh_keypair_name` is utilized.
 
 
 - `ssh_private_key_file` (string) - Path to a PEM encoded private key file to use to authenticate with SSH.
@@ -410,8 +407,7 @@ for this builder.
 
 - `ssh_agent_auth` (bool) - If true, the local SSH agent will be used to authenticate connections to
   the source instance. No temporary keypair will be created, and the
-  values of [`ssh_password`](#ssh_password) and
-  [`ssh_private_key_file`](#ssh_private_key_file) will be ignored. The
+  values of `ssh_password` and `ssh_private_key_file` will be ignored. The
   environment variable `SSH_AUTH_SOCK` must be set for this option to work
   properly.
 
