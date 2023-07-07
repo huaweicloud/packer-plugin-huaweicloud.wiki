@@ -114,10 +114,11 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
     - `filters` (ImageFilterOptions) - filters used to select a `source_image`.
       The following filters are valid:
   
-      - name (string) - The image name. Exact matching is used.
-      - owner (string) - The owner to which the image belongs.
-      - visibility (string) - The visibility of the image. Available values include:
+      - `name` (string) - The image name. Exact matching is used.
+      - `owner` (string) - The owner to which the image belongs.
+      - `visibility` (string) - The visibility of the image. Available values include:
         *public*, *private*, *market*, and *shared*.
+      - `tag` (string) - Specifies a tag added to an image. Tags can be used as a filter to query images.
   
     - `most_recent` (boolean) - Selects the newest created image when true.
       This is most useful for selecting a daily distro build.
@@ -163,7 +164,12 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   called server properties in some documentation. The strings have a max
   size of 255 bytes each.
 
-- `config_drive` (bool) - Whether or not nova should use ConfigDrive for cloud-init metadata.
+- `spot_pricing` (bool, Available in v1.0.3+) - If set to true, the ECS will be billed in spot price mode.
+  This mode is more cost-effective than pay-per-use, and the spot price will be adjusted based on supply-and-demand changes.
+
+- `spot_maximum_price` (string, Available in v1.0.3+) - The highest price you are willing to pay for an ECS. This price is not lower than the current market price and
+  not higher than the pay-per-use price. When the market price is higher than your quoting or the inventory is insufficient,
+  the spot ECS will be terminated.
 
 - `volume_type` (string) - The system disk type of the instance. Defaults to `SSD`.
   For details about disk types, see
@@ -176,6 +182,9 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
 
 - `volume_size` (int) - The system disk size in GB. If this parameter is not specified,
   it is set to the minimum value of the system disk in the source image.
+
+- `kms_key_id` (string, Available in v1.0.3+) - The ID of a KMS key used to encrypt the system disk.
+  This parameter is only supported in some regions, such as ap-southeast-3.
 
 - `data_disks` ([]DataVolume) - Add one or more data disks to the instance before creating the image.
   Usage example:
@@ -198,6 +207,7 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
     - `volume_id` (string) - The ID of an existing volume.
     - `volume_type` (string) - The data disk type of the instance. Defaults to `SSD`.
       Available values include: *SAS*, *SSD*, *GPSSD*, and *ESSD*.
+    - `kms_key_id` (string, Available in v1.0.3+) - The ID of a KMS key used to encrypt when creatig a new data disk.
 
 - `vault_id` (string) - The ID of the vault to which the instance is to be added.
   This parameter is **mandatory** when creating a full-ECS image from the instance.
@@ -410,46 +420,6 @@ for this builder.
 
 Here is a basic example for HuaweiCloud.
 
-### JSON
-
-``` json
-{
-    "builders": [
-        {
-            "type": "huaweicloud-ecs",
-            "access_key": "{{ my-access-key }}",
-            "secret_key": "{{ my-secret-key }}",
-            "region": "cn-north-1",
-            "image_name": "{{ image_name }}",
-            "source_image": "{{ source_image }}",
-            "flavor": "s6.large.2",
-            "security_groups": [
-              "{{ security_group }}"
-            ],
-            "eip_type": "5_bgp",
-            "eip_bandwidth_size": 2,
-            "ssh_username": "root",
-            "ssh_ip_version": "4",
-        }
-    ],
-
-    "provisioners": [
-        {
-            "type": "shell",
-            "inline": [
-                "echo \"start install nginx, sleep 20s first\"",
-                "sleep 20",
-                "echo \"run install\"",
-                "yum -y install nginx",
-                "echo \"enable nginx\"",
-                "systemctl enable nginx.service",
-                "echo \"install nginx done\""
-            ]
-        }
-    ]
-}
-```
-
 ### HCL2
 
 ```hcl
@@ -491,6 +461,46 @@ build {
       "echo \"install nginx done\""
     ]
   }
+}
+```
+
+### JSON
+
+``` json
+{
+    "builders": [
+        {
+            "type": "huaweicloud-ecs",
+            "access_key": "{{ my-access-key }}",
+            "secret_key": "{{ my-secret-key }}",
+            "region": "cn-north-1",
+            "image_name": "{{ image_name }}",
+            "source_image": "{{ source_image }}",
+            "flavor": "s6.large.2",
+            "security_groups": [
+              "{{ security_group }}"
+            ],
+            "eip_type": "5_bgp",
+            "eip_bandwidth_size": 2,
+            "ssh_username": "root",
+            "ssh_ip_version": "4",
+        }
+    ],
+
+    "provisioners": [
+        {
+            "type": "shell",
+            "inline": [
+                "echo \"start install nginx, sleep 20s first\"",
+                "sleep 20",
+                "echo \"run install\"",
+                "yum -y install nginx",
+                "echo \"enable nginx\"",
+                "systemctl enable nginx.service",
+                "echo \"install nginx done\""
+            ]
+        }
+    ]
 }
 ```
 
