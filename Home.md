@@ -507,7 +507,7 @@ build {
 ```shell
 $ export HW_DEBUG=1
 $ export PACKER_LOG=1
-$ export PACKER_LOG_PATH="packer.log"
+$ export PACKER_LOG_PATH="./packer.log"
 ```
 
 ### Debugging Packer in Powershell/Windows
