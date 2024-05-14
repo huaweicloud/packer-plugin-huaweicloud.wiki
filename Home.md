@@ -136,6 +136,8 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   in the same project while packer is running, you should not set this to true.
   Defaults to false.
 
+- `associate_public_ip_address` (string) - Whether or not allow to create temporary EIP or use existing EIP. Valid values are `"true"` and `"false"`, default to `"true"`.
+
 - `eip_type` (string) - The type of EIP. See the api doc to get the value.
 
 - `eip_bandwidth_size` (int) - The size of EIP bandwidth.
