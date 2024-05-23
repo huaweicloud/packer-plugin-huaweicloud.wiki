@@ -136,7 +136,11 @@ a [communicator](/docs/templates/legacy_json_templates/communicator) can be conf
   in the same project while packer is running, you should not set this to true.
   Defaults to false.
 
-- `associate_public_ip_address` (bool) - Whether or not allow to create temporary EIP or use existing EIP. Valid values are `true` and `false`, default to `true`.
+- `associate_public_ip_address` (bool) - Whether or not allow to create temporary EIP or use specified EIP.
+  Valid values are true and false, default to true.
+ > [!NOTE]
+ > If `associate_public_ip_address` is set to 'false', it is necessary for you to provide `vpc_id`, `subnets` and `security_groups`.
+ > And please ensure that the network of the server executing Packer is interconnected with them.
 
 - `eip_type` (string) - The type of EIP. See the api doc to get the value.
 
@@ -506,6 +510,10 @@ build {
 
 Here is an use priviate ip example for HuaweiCloud.
 
+> [!NOTE]
+> In the template, you need to provide the `vpc_id`, `subnets`, and `security_groups`.
+> Please ensure that the network of the server executing Packer is interconnected with them.
+
 ### HCL2
 ```hcl
 variable "access_key" {
@@ -601,16 +609,16 @@ build {
 ### Debugging Packer in Linux
 
 ```shell
-$ export HW_DEBUG=1
-$ export PACKER_LOG=1
-$ export PACKER_LOG_PATH="./packer.log"
+export HW_DEBUG=1
+export PACKER_LOG=1
+export PACKER_LOG_PATH="./packer.log"
 ```
 
 ### Debugging Packer in Powershell/Windows
 
 ```powershell
-$env:HW_DEBUG=1
-$env:PACKER_LOG=1
-$env:PACKER_LOG_PATH="./packer.log"
+env:HW_DEBUG=1
+env:PACKER_LOG=1
+env:PACKER_LOG_PATH="./packer.log"
 ```
 
